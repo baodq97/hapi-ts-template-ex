@@ -1,0 +1,50 @@
+{
+  "name": "hapi-ts-template-ex",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/index.ts",
+  "scripts": {
+    "tsc": "tsc",
+    "tsc-watch": "tsc -w",
+    "build": "gulp build",
+    "start": "node build/src/index.js",
+    "setup": "npm install",
+    "test": "gulp test",
+    "watch": "nodemon --watch build/src build/src/index.js"
+  },
+  "author": "baodo",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.2",
+    "@types/hapi__hapi": "^19.0.0",
+    "@types/hapi__joi": "^16.0.8",
+    "@types/jsonwebtoken": "^8.3.7",
+    "@types/mongoose": "^5.7.0",
+    "gulp": "^4.0.2",
+    "gulp-env": "^0.4.0",
+    "gulp-mocha": "^7.0.2",
+    "gulp-rimraf": "^1.0.0",
+    "gulp-shell": "^0.7.1",
+    "gulp-tslint": "^8.1.4",
+    "nodemon": "^2.0.2",
+    "tslint": "^6.0.0",
+    "typescript": "^3.7.5"
+  },
+  "dependencies": {
+    "@hapi/hapi": "^19.0.5",
+    "@hapi/inert": "^6.0.1",
+    "@hapi/joi": "^17.1.0",
+    "@hapi/vision": "^6.0.0",
+    "@types/boom": "^7.3.0",
+    "bcryptjs": "^2.4.3",
+    "boom": "^7.3.0",
+    "eslint": "^6.8.0",
+    "good": "^8.1.2",
+    "good-console": "^8.0.0",
+    "good-squeeze": "^5.1.0",
+    "hapi-swagger": "^12.0.0",
+    "jsonwebtoken": "^8.5.1",
+    "mongoose": "^5.8.10",
+    "nconf": "^0.10.0"
+  }
+}
