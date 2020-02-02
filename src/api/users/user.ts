@@ -1,6 +1,10 @@
 import * as Mongoose from "mongoose";
 import * as Bcrypt from "bcryptjs";
 
+export interface IUserModel extends Mongoose.Model<IUser> {
+  validateEmail(email: string): Promise<boolean>;
+}
+
 export interface IUser extends Mongoose.Document {
   name: string;
   email: string;
@@ -20,6 +24,7 @@ export const UserSchema = new Mongoose.Schema(
     timestamps: true
   }
 );
+
 function hashPassword(password: string): string {
   if (!password) {
     return null;
@@ -30,6 +35,12 @@ function hashPassword(password: string): string {
 UserSchema.methods.validatePassword = function(requestPassword: string) {
   return Bcrypt.compareSync(requestPassword, this.password);
 };
+
+UserSchema.static("validateEmail", async function(
+  email: string
+): Promise<boolean> {
+  return (await this.where({ email: email }).count()) > 0 ? false : true;
+});
 
 UserSchema.pre("save", function(next) {
   const user = this;
@@ -50,4 +61,7 @@ UserSchema.pre("findOneAndUpdate", function() {
   this.findOneAndUpdate({}, { password: password });
 });
 
-export const UserModel = Mongoose.model<IUser>("User", UserSchema);
+export const UserModel: IUserModel = Mongoose.model<IUser, IUserModel>(
+  "User",
+  UserSchema
+);

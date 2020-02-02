@@ -1,11 +1,11 @@
 import * as Mongoose from "mongoose";
 import { IDataConfiguration } from "./configurations";
 import { ILogging, LoggingModel } from "./plugins/logging/logging";
-import { IUser, UserModel } from "./api/users/user";
+import { IUser, UserModel, IUserModel } from "./api/users/user";
 
 export interface IDatabase {
   loggingModel: Mongoose.Model<ILogging>;
-  userModel: Mongoose.Model<IUser>;
+  userModel: IUserModel;
 }
 
 export function init(config: IDataConfiguration): IDatabase {

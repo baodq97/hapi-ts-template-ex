@@ -26,11 +26,21 @@ export default class UserController {
 
   public async createUser(request: IRequest, h: Hapi.ResponseToolkit) {
     try {
-      let user = await this.database.userModel.create(request.payload);
+      let user: IUser = null;
+
+      let checkEmail = await this.database.userModel.validateEmail(
+        request.payload["email"]
+      );
+
+      if (!checkEmail) {
+        return Boom.badRequest(UserMessageConstant.EMAIL_EXIST);
+      }
+
+      user = await this.database.userModel.create(request.payload);
 
       return h.response({ token: this.generateToken(user) }).code(201);
     } catch (error) {
-      return Boom.badImplementation(error);
+      return Boom.badRequest(error);
     }
   }
 
