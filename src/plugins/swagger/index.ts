@@ -22,6 +22,10 @@ const register = async (server: Hapi.Server): Promise<void> => {
             {
               name: "users",
               description: "Api users interface."
+            },
+            {
+              name: "auth",
+              description: "Api authentication interface."
             }
           ],
           swaggerUI: true,

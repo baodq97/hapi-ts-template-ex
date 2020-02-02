@@ -37,4 +37,31 @@ export default function(
       }
     }
   });
+
+  server.route({
+    method: "POST",
+    path: "/auth/login",
+    options: {
+      handler: userController.loginUser,
+      auth: false,
+      tags: ["api", "auth"],
+      description: "Login a user.",
+      validate: {
+        payload: UserValicator.loginUserModel
+      },
+      plugins: {
+        "hapi-swagger": {
+          responses: {
+            "200": {
+              description: "User logged in",
+              schema: UserValicator.responseTokenSchema
+            },
+            "401": {
+              description: "User login fail."
+            }
+          }
+        }
+      }
+    }
+  });
 }

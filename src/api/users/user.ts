@@ -27,13 +27,13 @@ function hashPassword(password: string): string {
   return Bcrypt.hashSync(password, Bcrypt.genSaltSync(10));
 }
 
-UserSchema.methods.validatePassword = (requestPassword: string) => {
+UserSchema.methods.validatePassword = function(requestPassword: string) {
   return Bcrypt.compareSync(requestPassword, this.password);
 };
 
 UserSchema.pre("save", function(next) {
   const user = this;
-  if (user.isModified("password")) {
+  if (!user.isModified("password")) {
     return next();
   }
   user["password"] = hashPassword(user["password"]);

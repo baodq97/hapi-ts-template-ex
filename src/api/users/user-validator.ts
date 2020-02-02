@@ -19,3 +19,16 @@ export const responseTokenSchema = Joi.object()
     token: Joi.string().description("This is token response")
   })
   .label("TokenResponseModel");
+
+export const loginUserModel = Joi.object()
+  .keys({
+    email: Joi.string()
+      .email()
+      .trim()
+      .required()
+      .description("The email format."),
+    password: Joi.string()
+      .trim()
+      .required()
+  })
+  .label("LoginUserModel");
